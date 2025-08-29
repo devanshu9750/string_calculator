@@ -8,7 +8,13 @@ int add(String numbers) {
   }
 
   final regex = RegExp('[,\n$customDelimiter]');
-  int sum = numbers.split(regex).map(int.parse).reduce((a, b) => a + b);
+  List<int> parsedNumbers = numbers.split(regex).map(int.parse).toList();
+
+  if (parsedNumbers.any((num) => num < 0)) {
+    throw Exception("negative numbers not allowed ${parsedNumbers.where((num) => num < 0).join(', ')}");
+  }
+
+  int sum = parsedNumbers.reduce((a, b) => a + b);
 
   return sum;
 }
@@ -30,6 +36,12 @@ void main() {
 
   try {
     print("Test Case for '-1,-2,1,3,2,342,3': ${add('-1,-2,1,3,2,342,3')}"); // Should throw an exception
+  } catch (error) {
+    print(error);
+  }
+
+  try {
+    print("Test Case for '-11\n-2,11,3,2,342,3': ${add('-11\n-2,11,3,2,342,3')}"); // Should throw an exception
   } catch (error) {
     print(error);
   }

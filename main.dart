@@ -1,7 +1,13 @@
 int add(String numbers) {
   if (numbers.isEmpty) return 0;
 
-  final regex = RegExp(r'[,\n]');
+  String customDelimiter = '';
+  if (numbers.startsWith('//')) {
+    customDelimiter = numbers[2];
+    numbers = numbers.substring(4);
+  }
+
+  final regex = RegExp('[,\n$customDelimiter]');
   int sum = numbers.split(regex).map(int.parse).reduce((a, b) => a + b);
 
   return sum;
@@ -19,5 +25,6 @@ void main() {
   print("Test Case for '1\\n2,3': ${add('1\n2,3')}"); // Should print 6
   print("Test Case for '1\\n2\\n9': ${add('1\n2\n9')}"); // Should print 12
 
-  print("Test Case for '//;\n1;2': ${add('//;\n1;2')}"); // Should print 3
+  print("Test Case for '//;\\n1;2': ${add('//;\n1;2')}"); // Should print 3
+  print("Test Case for '//;\\n1;2,5': ${add('//;\n1;2,5')}"); // Should print 8
 }

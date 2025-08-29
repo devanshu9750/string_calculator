@@ -18,4 +18,6 @@ void main() {
 
   print("Test Case for '1\\n2,3': ${add('1\n2,3')}"); // Should print 6
   print("Test Case for '1\\n2\\n9': ${add('1\n2\n9')}"); // Should print 12
+
+  print("Test Case for '//;\n1;2': ${add('//;\n1;2')}"); // Should print 3
 }

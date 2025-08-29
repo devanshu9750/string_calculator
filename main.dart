@@ -14,4 +14,6 @@ void main() {
 
   print("Test Case for '1,2,3,2,23,4,2,3,23': ${add('1,2,3,2,23,4,2,3,23')}"); // Should print 63
   print("Test Case for '10,20,30,40,50,60,70,80,90,100': ${add('10,20,30,40,50,60,70,80,90,100')}"); // Should print 550
+
+  print("Test Case for '1\n2,3': ${add('1\n2,3')}"); // Should print 6
 }

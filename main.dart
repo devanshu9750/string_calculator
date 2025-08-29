@@ -27,4 +27,10 @@ void main() {
 
   print("Test Case for '//;\\n1;2': ${add('//;\n1;2')}"); // Should print 3
   print("Test Case for '//;\\n1;2,5': ${add('//;\n1;2,5')}"); // Should print 8
+
+  try {
+    print("Test Case for '-1,-2,1,3,2,342,3': ${add('-1,-2,1,3,2,342,3')}"); // Should throw an exception
+  } catch (error) {
+    print(error);
+  }
 }
